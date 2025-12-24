@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Website{% endblock %}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <link href="/static/earth.ico" rel="icon">
+</head>
+<body>
+
+    <header>
+        <h1>{% block header %}Describe activity{% endblock %}</h1>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        {% block footer %}
+        © 2025 Hung Lee's project
+        {% endblock %}
+    </footer>
+<script>
+    function showFileName() {
+        const input = document.getElementById("imageInput");
+        const fileNameText = document.getElementById("fileName");
+        const warningText = document.getElementById("warningText");
+
+        if (!input || !fileNameText || !warningText) return;
+
+        if (input.files.length > 0) {
+            fileNameText.textContent = "Selected file: " + input.files[0].name;
+            warningText.textContent = "";
+        }
+    }
+
+    function validateImage() {
+        const input = document.getElementById("imageInput");
+        const warningText = document.getElementById("warningText");
+
+        if (!input || !warningText) return true;
+
+        if (input.files.length === 0) {
+            warningText.textContent = "⚠ Please choose an image before generating.";
+            return false;
+        }
+        return true;
+    }
+</script>
+<script>
+function showLoading() {
+    document.getElementById("loadingOverlay").style.display = "flex";
+}
+</script>
+<script>
+function handleSubmit() {
+    // 1. Validate image first
+    if (!validateImage()) {
+        return false;
+    }
+
+    // 2. Show loading overlay
+    document.getElementById("loadingOverlay").style.display = "flex";
+
+    // 3. Disable button to prevent double submit
+    const btn = document.getElementById("generateBtn");
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Generating...";
+    }
+
+    return true; // allow form submit
+}
+</script>
+
+
+</body>
+</html>

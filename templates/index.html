@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block title %}Describe Activity{% endblock %}
+
+{% block content %}
+    <div class="main-box">
+
+        <!-- Image preview -->
+        <div class="image-preview">
+            <img src="{{ url_for('static', filename='placeholder.jpg') }}" alt="Preview image">
+        </div>
+
+        <!-- Description -->
+        <p class="main-text">
+            Describing human’s activity on the image
+        </p>
+
+        <!-- Buttons -->
+    <form class="action-row"
+        action="{{ url_for('generate') }}"
+        method="post"
+        enctype="multipart/form-data"
+        onsubmit="return handleSubmit()">
+
+        <!-- Choose image -->
+        <label class="btn btn-secondary">
+            Choose image
+            <input type="file"
+                id="imageInput"
+                name="image"
+                accept="image/*"
+                hidden
+                onchange="showFileName()">
+        </label>
+
+        <!-- Generate -->
+        <button type="submit" class="btn btn-primary" id="generateBtn">
+            Generate
+        </button>
+    </form>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay">
+        <div class="loader-box">
+            <div class="spinner"></div>
+            <p>Generating description… Please wait</p>
+        </div>
+    </div>
+
+
+    <!-- File name / warning -->
+    <p id="fileName" class="file-name"></p>
+    <p id="warningText" class="warning-text"></p>
+
+
+        <!-- Preview link -->
+        <p class="preview-text">
+            If you are curious about how it works, let’s check
+            <a href="{{ url_for('preview') }}" class="preview-link">preview!</a>
+        </p>
+
+    </div>
+{% endblock %}

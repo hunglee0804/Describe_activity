@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Preview · Describe Activity
+{% endblock %}
+
+{% block header %}
+How the Website Works
+{% endblock %}
+
+{% block content %}
+<section class="preview-container">
+
+    <!-- Intro -->
+    <div class="preview-section">
+        <h2>🔍 Overview</h2>
+        <p>
+            This website allows users to upload an image and automatically generate
+            a description of the activity shown in the image using a deep learning model.
+        </p>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="preview-section">
+        <h2>① Upload an Image</h2>
+        <p>
+            On the homepage, the user selects an image from their device.
+            The image is previewed immediately so the user can confirm their choice.
+        </p>
+
+        
+        <img src="{{ url_for('static', filename='preview1.png') }}"
+             alt="Upload image example"
+             class="preview-image">
+    </div>
+
+    <!-- Step 2 -->
+    <div class="preview-section">
+        <h2>② Image Processing</h2>
+        <p>
+            After clicking <strong>Generate</strong>, the image is temporarily processed
+            in memory. The system reads the image, keeps its original aspect ratio,
+            and prepares it for the AI model.
+        </p>
+
+        <img src="{{ url_for('static', filename='preview2.png') }}"
+             alt="Model processing illustration"
+             class="preview-image">
+    </div>
+
+    <!-- Step 3 -->
+    <div class="preview-section">
+        <h2>③ AI Model Inference</h2>
+        <p>
+            The processed image is passed through a pretrained CNN encoder and
+            a language model to analyze visual features and predict the activity.
+        </p>
+
+        
+        <img src="{{ url_for('static', filename='preview3.png') }}"
+             alt="Model processing illustration"
+             class="preview-image">
+    </div>
+
+    <!-- Step 4 -->
+    <div class="preview-section">
+        <h2>④ Output Result</h2>
+        <p>
+            The generated description is displayed together with the uploaded image,
+            allowing the user to clearly see the input and the corresponding output.
+        </p>
+
+        
+        <img src="{{ url_for('static', filename='preview4.png') }}"
+             alt="Generated description example"
+             class="preview-image">
+    </div>
+
+    <!-- Flow summary -->
+    <div class="preview-section highlight">
+        <h2>🔄 Workflow Summary</h2>
+        <p>
+            Upload Image → Preview → AI Processing → Activity Description
+        </p>
+    </div>
+
+    <!-- Back button -->
+    <div class="preview-actions">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">
+            ⬅ Return to Homepage
+        </a>
+    </div>
+
+</section>
+{% endblock %}

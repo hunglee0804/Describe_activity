@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block title %}Generated Result{% endblock %}
+
+{% block content %}
+<div class="main-box">
+
+    <!-- Image -->
+    <div class="image-preview-box">
+        <img
+        src="data:image/{{ image_ext }};base64,{{ image_data }}"
+        alt="Uploaded image"
+        class="preview-image"
+        />
+    </div>
+
+    <!-- Result -->
+    <p class="main-text">
+        {{ result }}
+    </p>
+
+    <!-- Return button -->
+    <div class="preview-actions">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">
+            ⬅ Return to Homepage
+        </a>
+    </div>
+
+</div>
+{% endblock %}
